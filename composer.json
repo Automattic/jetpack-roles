@@ -1,23 +1,34 @@
 {
 	"name": "automattic/jetpack-roles",
 	"description": "Utilities, related with user roles and capabilities.",
-	"type": "jetpack-library",
 	"license": "GPL-2.0-or-later",
+	"type": "jetpack-library",
 	"require": {
 		"php": ">=7.4"
 	},
 	"require-dev": {
+		"automattic/phpunit-select-config": "^1.0.13-alpha",
 		"brain/monkey": "^2.6.2",
-		"yoast/phpunit-polyfills": "^4.0.0",
-		"automattic/phpunit-select-config": "^1.0.12"
+		"yoast/phpunit-polyfills": "^4.0.0"
 	},
 	"suggest": {
 		"automattic/jetpack-autoloader": "Allow for better interoperability with other plugins that use this package."
 	},
+	"minimum-stability": "dev",
+	"prefer-stable": true,
 	"autoload": {
 		"classmap": [
 			"src/"
 		]
+	},
+	"extra": {
+		"branch-alias": {
+			"dev-trunk": "4.0.x-dev"
+		},
+		"changelogger": {
+			"link-template": "https://github.com/Automattic/jetpack-roles/compare/v${old}...v${new}"
+		},
+		"mirror-repo": "Automattic/jetpack-roles"
 	},
 	"scripts": {
 		"phpunit": [
@@ -25,16 +36,5 @@
 		],
 		"test-php": "@composer phpunit",
 		"test-php-coverage": "php -dpcov.directory=. ./vendor/bin/phpunit-select-config phpunit.#.xml.dist --coverage-php \"$COVERAGE_DIR/php.cov\""
-	},
-	"minimum-stability": "dev",
-	"prefer-stable": true,
-	"extra": {
-		"mirror-repo": "Automattic/jetpack-roles",
-		"changelogger": {
-			"link-template": "https://github.com/Automattic/jetpack-roles/compare/v${old}...v${new}"
-		},
-		"branch-alias": {
-			"dev-trunk": "4.0.x-dev"
-		}
 	}
 }
